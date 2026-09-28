@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 - Page Not Found | Wah IT Services</title>
+  <meta name="description" content="The page or resource you requested could not be found. Return to Wah IT Services homepage or explore our portfolio.">
+  <meta name="robots" content="noindex, follow">
+
+  <link rel="icon" type="image/png" href="assets/1 - Final.png">
+  <link rel="shortcut icon" type="image/png" href="assets/1 - Final.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,600;1,700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./css/variables.css">
+  <link rel="stylesheet" href="./css/base.css">
+  <link rel="stylesheet" href="./css/glass-components.css">
+  <link rel="stylesheet" href="./css/animations.css">
+  <link rel="stylesheet" href="./css/sections.css">
+
+  <style>
+    .not-found-wrapper {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 2rem;
+      position: relative;
+      z-index: 2;
+    }
+    .not-found-code {
+      font-size: clamp(6rem, 15vw, 12rem);
+      font-weight: 800;
+      line-height: 1;
+      font-family: var(--font-heading);
+      background: var(--gradient-brand);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 1rem;
+      letter-spacing: -0.05em;
+    }
+    .not-found-card {
+      max-width: 620px;
+      padding: 3rem 2.5rem;
+      border-radius: var(--radius-lg);
+    }
+    .not-found-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background WebGL 3D Canvas -->
+  <canvas id="bg-3d-canvas"></canvas>
+
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="index.html#home" class="brand-logo">
+        <img src="assets/1 - Final.png" alt="Wah IT Services Logo" class="logo-img">
+        <span>WAH<span class="hero-gradient-text"> IT</span></span>
+      </a>
+
+      <div class="nav-actions">
+        <button class="theme-toggle-btn" id="theme-toggle" title="Toggle Light/Dark Theme" aria-label="Toggle Light/Dark Theme">
+          <span id="theme-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle></svg></span>
+        </button>
+        <a href="index.html" class="btn btn-primary">
+          <span>Back to Home</span>
+          <span class="btn-icon">→</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="not-found-wrapper">
+    <div class="glass-card not-found-card">
+      <span class="section-tag">Error 404 • Missing Endpoint</span>
+      <div class="not-found-code">404</div>
+      <h1 style="font-size: clamp(1.75rem, 3vw, 2.5rem); margin-bottom: 1rem;">System Endpoint Not Found</h1>
+      <p style="color: var(--text-muted); margin-bottom: 2rem;">
+        The route or cluster resource you requested has been moved, unindexed, or does not exist on our servers.
+      </p>
+
+      <div class="not-found-actions">
+        <a href="index.html" class="btn btn-primary">
+          <span>Return to Homepage</span>
+          <span class="btn-icon">→</span>
+        </a>
+        <a href="portfolio.html" class="btn btn-secondary">
+          <span>Explore Portfolio</span>
+          <span class="btn-icon">↗</span>
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer" style="position: relative; z-index: 2;">
+    <div class="container">
+      <p>© 2026 Wah IT Services. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <script type="module">
+    import './js/theme.js';
+    import { FloatingTechCubes3D } from './js/three/tech-cubes.js';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      new FloatingTechCubes3D('bg-3d-canvas');
+    });
+  </script>
+</body>
+</html>

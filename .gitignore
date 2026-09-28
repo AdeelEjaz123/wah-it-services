@@ -1,0 +1,13 @@
+node_modules/
+dist/
+
+# Local environment settings; keep the shareable template.
+.env
+.env.*
+!.env.example
+
+# Local editor and operating system files.
+.vscode/
+.DS_Store
+Thumbs.db
+*.log

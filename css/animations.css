@@ -1,0 +1,95 @@
+/* ==========================================
+   ANIMATIONS & MOTION SYSTEM
+   Keyframes, Glowing Blobs, Scroll Reveal, Particle Canvas
+   ========================================== */
+
+/* Keyframe Animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-12px) rotate(1deg); }
+}
+
+@keyframes float-subtle {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.4; filter: blur(40px); }
+  50% { opacity: 0.8; filter: blur(60px); }
+}
+
+@keyframes rotateAurora {
+  0% { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(180deg) scale(1.1); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes codeTyping {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+/* Background Aurora Blobs */
+.aurora-bg {
+  position: absolute;
+  top: -10%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90vw;
+  height: 600px;
+  background: radial-gradient(circle at 30% 30%, rgba(56, 189, 248, 0.15), transparent 60%),
+              radial-gradient(circle at 70% 60%, rgba(168, 85, 247, 0.15), transparent 60%),
+              radial-gradient(circle at 50% 80%, rgba(45, 212, 191, 0.12), transparent 60%);
+  filter: blur(80px);
+  pointer-events: none;
+  z-index: 0;
+  animation: rotateAurora 25s infinite linear;
+}
+
+/* Floating Elements Utility */
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: float 7s ease-in-out 2s infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 5s ease-in-out infinite;
+}
+
+/* Scroll Reveal Classes (Handled by IntersectionObserver) */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Stagger Animation Delays */
+.delay-100 { transition-delay: 100ms; }
+.delay-200 { transition-delay: 200ms; }
+.delay-300 { transition-delay: 300ms; }
+.delay-400 { transition-delay: 400ms; }
+.delay-500 { transition-delay: 500ms; }
+
+/* Interactive Hover Glow for Tech Stack & Portfolio */
+.glow-on-hover {
+  transition: var(--hover-transition);
+}
+
+.glow-on-hover:hover {
+  box-shadow: 0 0 30px var(--primary-glow), 0 0 10px var(--secondary-glow);
+  border-color: var(--primary-accent);
+}

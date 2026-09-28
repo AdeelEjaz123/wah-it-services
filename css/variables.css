@@ -1,0 +1,100 @@
+/* ==========================================
+   WAH IT SERVICES - DESIGN SYSTEM VARIABLES
+   Teal & Slate Palette: Dark Teal & Mint
+   ========================================== */
+
+:root {
+  /* Default: Teal & Slate Dark Mode */
+  --bg-primary: #0D1B2A;
+  --bg-secondary: #112236;
+  --bg-tertiary: #162C46;
+
+  --card-bg: rgba(17, 34, 54, 0.78);
+  --card-bg-hover: rgba(22, 44, 70, 0.88);
+  --card-border: rgba(13, 148, 136, 0.12);
+  --card-border-hover: rgba(13, 148, 136, 0.45);
+
+  --text-primary: #F8FAFC;
+  --text-secondary: #E2E8F0;
+  --text-muted: #94A3B8;
+  --text-inverse: #020617;
+
+  --primary-accent: #0D9488; /* Teal */
+  --primary-glow: rgba(13, 148, 136, 0.32);
+  --secondary-accent: #0F766E; /* Darker Teal */
+  --secondary-glow: rgba(15, 118, 110, 0.25);
+  --cyan-accent: #5EEAD4; /* Mint */
+
+  --gradient-brand: linear-gradient(135deg, #0F766E 0%, #0D9488 50%, #5EEAD4 100%);
+  --gradient-hero-title: linear-gradient(180deg, #FFFFFF 0%, #F1F5F9 60%, #94A3B8 100%);
+  --gradient-accent: linear-gradient(135deg, #0F766E 0%, #0D9488 100%);
+  --gradient-card-top: linear-gradient(90deg, rgba(13, 148, 136, 0.5) 0%, rgba(94, 234, 212, 0.25) 50%, transparent 100%);
+
+  --nav-bg: rgba(13, 27, 42, 0.65);
+  --nav-bg-scrolled: rgba(13, 27, 42, 0.95);
+  --nav-border: rgba(255, 255, 255, 0.08);
+  --nav-border-scrolled: rgba(13, 148, 136, 0.4);
+
+  --shadow-sm: 0 4px 12px rgba(13, 27, 42, 0.5);
+  --shadow-md: 0 12px 24px -4px rgba(13, 27, 42, 0.7);
+  --shadow-lg: 0 24px 48px -12px rgba(13, 27, 42, 0.9);
+  --shadow-glow: 0 0 35px rgba(13, 148, 136, 0.3);
+
+  --canvas-grid: rgba(255, 255, 255, 0.03);
+  --canvas-particle: rgba(13, 148, 136, 0.55);
+
+  /* Fonts — Editorial Luxury */
+  --font-heading: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-code: 'JetBrains Mono', 'Courier New', monospace;
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-full: 9999px;
+
+  --theme-transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+  --hover-transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Light Mode */
+[data-theme="light"] {
+  --bg-primary: #F8FAFC;
+  --bg-secondary: #F1F5F9;
+  --bg-tertiary: #E2E8F0;
+
+  --card-bg: #FFFFFF;
+  --card-bg-hover: #FFFFFF;
+  --card-border: rgba(15, 118, 110, 0.08);
+  --card-border-hover: rgba(15, 118, 110, 0.35);
+
+  --text-primary: #0F172A;
+  --text-secondary: #1E293B;
+  --text-muted: #475569;
+  --text-inverse: #FFFFFF;
+
+  --primary-accent: #0F766E; /* Dark Teal */
+  --primary-glow: rgba(15, 118, 110, 0.18);
+  --secondary-accent: #0D9488; /* Teal */
+  --secondary-glow: rgba(13, 148, 136, 0.18);
+  --cyan-accent: #5EEAD4; /* Mint */
+
+  --gradient-brand: linear-gradient(135deg, #115E59 0%, #0F766E 50%, #0D9488 100%);
+  --gradient-hero-title: linear-gradient(180deg, #0F172A 0%, #1E293B 60%, #475569 100%);
+  --gradient-accent: linear-gradient(135deg, #115E59 0%, #0F766E 100%);
+  --gradient-card-top: linear-gradient(90deg, rgba(15, 118, 110, 0.35) 0%, rgba(13, 148, 136, 0.15) 50%, transparent 100%);
+
+  --nav-bg: rgba(248, 250, 252, 0.85);
+  --nav-bg-scrolled: rgba(248, 250, 252, 0.98);
+  --nav-border: rgba(15, 118, 110, 0.08);
+  --nav-border-scrolled: rgba(15, 118, 110, 0.25);
+
+  --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 12px 24px -4px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 20px 40px -10px rgba(15, 23, 42, 0.08);
+  --shadow-glow: 0 0 30px rgba(15, 118, 110, 0.15);
+
+  --canvas-grid: rgba(15, 118, 110, 0.04);
+  --canvas-particle: rgba(15, 118, 110, 0.45);
+}
