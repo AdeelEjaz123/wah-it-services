@@ -1,2 +1,2 @@
 # wahitservices
-persona website stay away bsdk
+personal website stay away bsdk
