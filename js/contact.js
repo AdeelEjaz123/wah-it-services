@@ -3,6 +3,8 @@
    Field-level validation, loading states, API hook, & toasts
    ========================================== */
 
+import { saveConsultation } from './firebase.js';
+
 export function showToast(message, type = 'success', duration = 5000) {
   let toastContainer = document.getElementById('toast-container');
   if (!toastContainer) {
@@ -123,22 +125,9 @@ export function initContactForm() {
     };
 
     try {
-      const endpoint = import.meta.env.VITE_CONTACT_FORM_ENDPOINT;
-
-      if (endpoint && endpoint.startsWith('http')) {
-        const response = await fetch(endpoint, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-
-        if (!response.ok) {
-          throw new Error(`Server returned HTTP ${response.status}`);
-        }
-      } else {
-        // Simulated network dispatch delay for client-side demo
-        await new Promise((resolve) => setTimeout(resolve, 1200));
-      }
+      // Dispatch lead payload directly to Firebase Firestore
+      const result = await saveConsultation(payload);
+      console.log('[Backend] Consultation stored in Firebase Firestore:', result);
 
       // Success feedback
       form.reset();

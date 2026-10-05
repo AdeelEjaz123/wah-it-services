@@ -4,8 +4,8 @@ import './css/glass-components.css';
 import './css/animations.css';
 import './css/sections.css';
 import './css/portfolio.css';
+import './css/brand-theme.css';
 
-import { FloatingTechCubes3D } from './js/three/tech-cubes.js';
 import { ScrollAnimationEngine } from './js/animations/scroll-engine.js';
 import './js/theme.js';
 import './js/portfolio.js';
@@ -13,8 +13,18 @@ import './js/portfolio.js';
 // Developer profiles shown in the portfolio leaderboard.
 const developers = [
   {
-    name: 'Muhammad Usman Younas',
+    name: 'Adeel Ejaz',
     role: 'AI Engineer & Full-Stack Developer',
+    score: 99,
+    shipped: '3 years',
+    color: 'pink',
+    bio: 'Adeel Ejaz is an AI Engineer and Full-Stack Developer with three years of experience. His specialty combines AI engineering with full-stack development to build intelligent applications and complete web solutions.',
+    focus: ['AI engineering', 'Full-stack development', 'Intelligent applications', 'Web solutions'],
+    experience: '3 years'
+  },
+  {
+    name: 'Muhammad Usman Younas',
+    role: 'Beginner',
     score: 98,
     shipped: '3 years',
     color: 'cyan',
@@ -24,7 +34,7 @@ const developers = [
   },
   {
     name: 'Muhammad Ramzan',
-    role: 'AI Engineer & Full-Stack Developer',
+    role: 'Beginner',
     score: 95,
     shipped: '3 years',
     color: 'violet',
@@ -34,23 +44,13 @@ const developers = [
   },
   {
     name: 'Hasnain Fiaz',
-    role: 'Mobile & Web Application Developer',
+    role: 'Beginner',
     score: 93,
     shipped: '3 years',
     color: 'blue',
     bio: 'Hasnain Fiaz is a Mobile and Web Application Developer with three years of professional experience at ZAMH Technologies. He builds reliable Flutter and React applications, responsive web experiences, and user-focused product interfaces. His work covers application architecture, API integration, testing, performance, and delivery, with a strong commitment to quality and dependable teamwork.',
     focus: ['Flutter & React apps', 'Responsive web UI', 'API integration', 'Performance & testing'],
     experience: '3 years'
-  },
-  {
-    name: 'Adeel Ejaz',
-    role: 'Cybersecurity & Networking Engineer',
-    score: 90,
-    shipped: 'Team member',
-    color: 'pink',
-    bio: 'Adeel Ejaz focuses on enterprise cybersecurity and advanced networking, helping organizations strengthen their systems with practical, resilient defense strategies. His work aligns with zero-trust access control, penetration testing, SD-WAN and WAF protection, and SIEM/SOC threat monitoring.',
-    focus: ['Zero-Trust IAM', 'Penetration testing', 'SD-WAN & WAF', 'SIEM / SOC'],
-    experience: 'Team member'
   }
 ];
 
@@ -143,7 +143,6 @@ function renderDeveloperLeague() {
 
 document.addEventListener('DOMContentLoaded', () => {
   renderDeveloperLeague();
-  new FloatingTechCubes3D('bg-3d-canvas');
   new ScrollAnimationEngine();
 
   const mobileToggle = document.getElementById('mobile-toggle');

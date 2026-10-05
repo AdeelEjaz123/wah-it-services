@@ -1,6 +1,7 @@
+import { saveChatMessage, saveAuditLog } from '../firebase.js';
+
 export class InteractiveWidgets {
   constructor() {
-    this.init3DTiltCards();
     this.initTerminalSimulator();
     this.initAppChatbotSimulator();
     this.initCybersecurityScanner();
@@ -104,6 +105,9 @@ export class InteractiveWidgets {
       this.appendMessage('user', msg);
       chatInput.value = '';
 
+      // Record user message in Firebase Firestore
+      saveChatMessage('user', msg, currentFramework);
+
       // Simulated streaming response
       setTimeout(() => {
         let reply = botResponses.default;
@@ -116,6 +120,7 @@ export class InteractiveWidgets {
           reply = botResponses.app;
         }
         this.appendMessage('bot', reply);
+        saveChatMessage('bot', reply, currentFramework);
       }, 600);
     };
 

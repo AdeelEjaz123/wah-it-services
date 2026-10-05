@@ -483,7 +483,6 @@
 .timeline-container {
   position: relative;
   padding-left: 2rem;
-  border-left: 2px solid var(--card-border-hover);
 }
 
 .timeline-item {
@@ -491,7 +490,22 @@
   margin-bottom: 2.5rem;
 }
 
+.timeline-item:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  left: calc(-2.45rem + 6px);
+  top: calc(0.25rem + 7px);
+  width: 2px;
+  height: calc(100% + 2.5rem);
+  background: var(--primary-accent);
+  transform: scaleY(var(--connector-progress, 1));
+  transform-origin: top;
+}
+
+.timeline-item:last-child { margin-bottom: 0; }
+
 .timeline-dot {
+  z-index: 1;
   position: absolute;
   left: -2.45rem;
   top: 0.25rem;

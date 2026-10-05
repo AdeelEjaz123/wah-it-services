@@ -1,0 +1,30 @@
+﻿import { initializeTestEnvironment, assertFails, assertSucceeds } from '@firebase/rules-unit-testing';
+import { doc, setDoc, getDoc, updateDoc, serverTimestamp } from 'firebase/firestore';
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+const env = await initializeTestEnvironment({ projectId: 'demo-wahitservices', firestore: { host: '127.0.0.1', port: 8080, rules: fs.readFileSync('firestore.rules', 'utf8') } });
+try {
+  const publicDb = env.unauthenticatedContext().firestore();
+  const userDb = env.authenticatedContext('ordinary-user').firestore();
+  const adminDb = env.authenticatedContext('test-admin', {admin:true}).firestore();
+  const id = 'rule-test-' + crypto.randomUUID();
+  const payload = { name:'Test visitor', email:'test@example.com', service:'General', message:'This is a rules test.', status:'pending', createdAt:new Date().toISOString(), timestamp:serverTimestamp() };
+  await assertSucceeds(setDoc(doc(publicDb,'consultations',id),payload));
+  await assertFails(getDoc(doc(publicDb,'consultations',id)));
+  await assertFails(getDoc(doc(userDb,'consultations',id)));
+  const result=await assertSucceeds(getDoc(doc(adminDb,'consultations',id))); assert.equal(result.data().name,'Test visitor');
+  await assertFails(updateDoc(doc(publicDb,'consultations',id),{status:'contacted',updatedAt:new Date().toISOString()}));
+  await assertSucceeds(updateDoc(doc(adminDb,'consultations',id),{status:'reviewed',updatedAt:new Date().toISOString()}));
+  await assertFails(updateDoc(doc(adminDb,'consultations',id),{email:'changed@example.com'}));
+  await assertFails(setDoc(doc(publicDb,'consultations',id+'bad'),{...payload,status:'contacted'}));
+  await assertFails(setDoc(doc(publicDb,'consultations',id+'extra'),{...payload,admin:true}));
+  await assertFails(setDoc(doc(publicDb,'consultations',id+'short'),{...payload,message:'short'}));
+  await assertSucceeds(setDoc(doc(publicDb,'subscribers',id),{email:'test@example.com',subscribedAt:new Date().toISOString(),timestamp:serverTimestamp()}));
+  await assertFails(getDoc(doc(publicDb,'subscribers',id)));
+  await assertFails(setDoc(doc(publicDb,'subscribers',id+'bad'),{email:'bad',subscribedAt:new Date().toISOString(),timestamp:serverTimestamp()}));
+  await assertSucceeds(setDoc(doc(publicDb,'chat_sessions',id),{sender:'user',text:'Hello',framework:'Flutter',timestamp:serverTimestamp()}));
+  await assertFails(getDoc(doc(publicDb,'chat_sessions',id)));
+  await assertSucceeds(setDoc(doc(publicDb,'audit_logs',id),{logMessage:'Demo test',timestamp:serverTimestamp()}));
+  await assertFails(setDoc(doc(publicDb,'unrecognized',id),{value:true}));
+  console.log('PASS: 17 backend checks (submissions, validation, admin access, denied reads/updates).');
+} finally { await env.cleanup(); }

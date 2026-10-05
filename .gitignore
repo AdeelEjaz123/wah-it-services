@@ -11,3 +11,12 @@ dist/
 .DS_Store
 Thumbs.db
 *.log
+
+# Local emulator runtime and test output
+.tools/
+.firebase/
+firebase-debug.log
+firestore-debug.log
+playwright-report/
+test-results/
+!.env.emulator

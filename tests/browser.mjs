@@ -1,0 +1,35 @@
+﻿import { chromium } from '@playwright/test';
+import assert from 'node:assert/strict';
+const browser = await chromium.launch({ channel: 'chrome', headless: true });
+const page = await browser.newPage();
+const errors = [];
+page.on('pageerror', error => errors.push(error.message));
+try {
+  await page.goto('http://127.0.0.1:3000/', {waitUntil:'networkidle'});
+  assert.equal(await page.locator('#admin-portal-trigger, #theme-toggle, .portfolio-nav-btn').count(), 0);
+  const emulator = await page.evaluate(async () => (await import('/js/firebase.js')).auth?.emulatorConfig);
+  assert.ok(emulator, 'Run this write test only against npm run dev:local and the local emulator.');
+  await page.locator('#contact-name').fill('Browser smoke test');
+  await page.locator('#contact-email').fill('smoke@example.com');
+  await page.locator('#contact-message').fill('Local emulator browser smoke test.');
+  await page.locator('#contact-submit-btn').click();
+  await page.locator('#form-alert.success').waitFor();
+  await page.locator('#newsletter-email').fill('success@example.com');
+  await page.locator('#newsletter-btn').click();
+  await page.getByText('Subscribed! You will receive our bi-weekly Wah IT tech briefings.',{exact:true}).waitFor();
+  await page.route('http://127.0.0.1:8080/**', route => route.fulfill({status:403,contentType:'application/json',body:JSON.stringify({error:{code:403,status:'PERMISSION_DENIED',message:'Test denied'}})}));
+  await page.locator('#contact-name').fill('Failed submission');
+  await page.locator('#contact-email').fill('failure@example.com');
+  await page.locator('#contact-message').fill('This message must stay in the form on failure.');
+  await page.locator('#contact-submit-btn').click();
+  await page.locator('#form-alert.error').waitFor();
+  assert.equal(await page.locator('#contact-name').inputValue(),'Failed submission');
+  await page.locator('#newsletter-email').fill('failure@example.com');
+  await page.locator('#newsletter-btn').click();
+  await page.getByText('Subscription was not saved. Please try again.',{exact:true}).waitFor();
+  assert.equal(await page.locator('#newsletter-email').inputValue(),'failure@example.com');
+  await page.goto('http://127.0.0.1:3000/portfolio.html', {waitUntil:'networkidle'});
+  assert.ok(await page.locator('[data-developer-id]').count() > 0);
+  assert.deepEqual(errors,[]);
+  console.log('PASS: browser pages, successful submission, failure feedback, preserved input, no uncaught runtime errors.');
+} finally { await browser.close(); }

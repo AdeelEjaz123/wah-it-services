@@ -53,7 +53,7 @@
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,600;1,700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 </head>
 <body>
 
@@ -79,19 +79,11 @@
       </nav>
 
       <div class="nav-actions">
-        <button class="theme-toggle-btn" id="theme-toggle" title="Toggle Light/Dark Theme" aria-label="Toggle Light/Dark Theme">
-          <span id="theme-icon">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle></svg>
-          </span>
-        </button>
-        <a href="#contact" class="btn btn-primary">
+        <a href="#contact" class="btn btn-primary scroll-consultation" hidden>
           <span>Book Consultation</span>
           <span class="btn-icon">→</span>
         </a>
-        <a href="portfolio.html" class="btn btn-primary portfolio-nav-btn">
-          <span>Portfolio</span>
-          <span class="btn-icon">↗</span>
-        </a>
+        <a href="portfolio.html" class="btn btn-secondary scroll-portfolio" hidden>Portfolio <span class="btn-icon">&nearr;</span></a>
         <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle Navigation Menu">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
         </button>
@@ -101,121 +93,49 @@
 
   <main id="main-content">
 
-    <!-- 1. 3D Hero Section -->
-    <section class="hero-section" id="home">
-      <!-- 3D Neural Sphere Canvas -->
-      <canvas id="hero-3d-canvas"></canvas>
-
+    <section class="hero-section reference-hero" id="home">
+      <div class="hero-backdrop" aria-hidden="true"></div>
       <div class="container">
         <div class="hero-grid">
           <div class="hero-content reveal-on-scroll">
-            <div class="hero-badge-pill">
-              <span class="pulse-dot"></span>
-              <span>Architecting Next-Gen AI, Cyber Defense & Intelligent Apps</span>
-            </div>
-
-            <h1 class="hero-title">
-              Engineered for Innovation.<br>
-              <span class="hero-gradient-text">Powered by Intelligence.</span>
-            </h1>
-
-            <p class="hero-description">
-              We empower enterprises, startups, and postgraduate researchers with cutting-edge AI engineering, military-grade cybersecurity, high-performance Flutter & React mobile apps with integrated AI chatbots, and Masters/PhD dissertation advisory.
-            </p>
-
+            <div class="hero-badge-pill"><span class="pulse-dot"></span> Custom Software <span aria-hidden="true">&middot;</span> AI &amp; Automation <span aria-hidden="true">&middot;</span> Scalable Solutions</div>
+            <h1 class="hero-title">Turning your ideas into <br>real <span class="hero-gradient-text">software solutions.</span></h1>
+            <p class="hero-description">We design and develop web, mobile, and AI-powered solutions to help businesses automate operations, solve real problems, and grow with technology.</p>
             <div class="hero-buttons">
-              <a href="#services" class="btn btn-primary">
-                <span>Explore All Capabilities</span>
-                <span class="btn-icon">→</span>
-              </a>
-              <a href="#process" class="btn btn-secondary">
-                <span>Our Process</span>
-              </a>
-            </div>
-
-            <!-- Terminal Simulator Widget -->
-            <div class="terminal-widget">
-              <div class="terminal-header">
-                <div class="terminal-dots">
-                  <span class="dot red"></span>
-                  <span class="dot yellow"></span>
-                  <span class="dot green"></span>
-                </div>
-                <span class="terminal-title">wah-enterprise-engine --cluster-v4.2</span>
-              </div>
-              <div class="terminal-body">
-                <div class="terminal-line">
-                  <span class="terminal-prompt">$</span>
-                  <span>npx wah-core <span class="terminal-keyword">deploy</span> --modules <span class="terminal-string">ai,cyber,app,phd-research</span></span>
-                </div>
-                <div class="terminal-line">
-                  <span class="terminal-prompt">&gt;</span>
-                  <span class="terminal-output" id="terminal-response">Zero-Trust Neural Pipeline & Flutter/React AI Engine Active</span>
-                </div>
-                <button class="terminal-run-btn" id="terminal-run-btn">▶ Run Live Pipeline Test</button>
-              </div>
+              <a href="#contact" class="btn btn-primary">Let's build together <span class="btn-icon">&rarr;</span></a>
+              <a href="portfolio.html" class="btn btn-secondary">Explore our work <span class="btn-icon">&nearr;</span></a>
             </div>
           </div>
         </div>
-
-        <!-- Metrics Strip -->
-        <div class="hero-stats-strip reveal-on-scroll">
-          <div class="stat-item">
-            <div class="stat-counter" data-target="200" data-prefix="+">+200</div>
-            <p>Deployments & Research Audits</p>
-          </div>
-          <div class="stat-item">
-            <div class="stat-counter" data-target="100" data-suffix="%">100%</div>
-            <p>Threat Defense SLA</p>
-          </div>
-          <div class="stat-item">
-            <div class="stat-counter" data-target="50" data-prefix="+">+50</div>
-            <p>AI, Cyber & PhD Specialists</p>
-          </div>
-          <div class="stat-item">
-            <div class="stat-counter" data-target="60" data-prefix="$" data-suffix="M+">$60M+</div>
-            <p>Client Value Delivered</p>
-          </div>
+        <div class="hero-service-cards" aria-label="Our software expertise">
+          <a class="hero-service-card" href="#app-development">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="7" width="38" height="28" rx="2"/><path d="M5 29h38M20 35l-3 7m11-7 3 7M14 42h20"/></svg>
+            <div><h2>Web Applications</h2><p>Modern and scalable<br>web solutions.</p></div>
+          </a>
+          <a class="hero-service-card" href="#app-development">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="13" y="4" width="23" height="40" rx="3"/><path d="M14 10h21M14 36h21M23 40h3"/></svg>
+            <div><h2>Mobile Applications</h2><p>Cross-platform mobile<br>apps.</p></div>
+          </a>
+          <a class="hero-service-card" href="#services">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 9c-5-8-14-4-14 3-7 2-7 12-3 15-4 7 2 13 8 12 3 6 9 3 9-1V9Zm0 0c5-8 14-4 14 3 7 2 7 12 3 15 4 7-2 13-8 12-3 6-9 3-9-1M14 14c6 0 6 8 1 10m-7 3c7-3 12 1 10 7m16-20c-6 0-6 8-1 10m7 3c-7-3-12 1-10 7"/></svg>
+            <div><h2>AI &amp; Automation</h2><p>Practical AI for<br>real business use.</p></div>
+          </a>
+          <a class="hero-service-card" href="#services">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="10" rx="16" ry="6"/><path d="M8 10v27c0 8 32 8 32 0V10M8 19c0 8 32 8 32 0M8 28c0 8 32 8 32 0"/></svg>
+            <div><h2>Backend &amp; Cloud</h2><p>Secure and reliable<br>infrastructure.</p></div>
+          </a>
         </div>
       </div>
     </section>
-
-    <!-- Client Logos Strip -->
-    <section class="client-logos-section">
-      <div class="container">
-        <p style="text-align: center; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--text-muted); margin-bottom: 2rem;">Trusted by visionary technology leaders & research institutions worldwide</p>
-        <div class="logo-grid">
-          <div class="logo-item">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
-            <span>NOVA DATA</span>
-          </div>
-          <div class="logo-item">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg>
-            <span>NEXUS AI</span>
-          </div>
-          <div class="logo-item">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path></svg>
-            <span>APEX FINTECH</span>
-          </div>
-          <div class="logo-item">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
-            <span>CYBER SHIELD LABS</span>
-          </div>
-          <div class="logo-item">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path></svg>
-            <span>SYNERGY CLOUD</span>
-          </div>
-        </div>
-      </div>
-    </section>
+    <section class="expertise-strip" aria-label="Technologies we work with"><div class="container"><p>Good ideas. The right technology.</p><div><span>React</span><span>Flutter</span><span>Python</span><span>Firebase</span><span>OpenAI</span></div></div></section>
 
     <!-- 2. Core Capabilities (6 Key Pillars) -->
     <section class="section-padding" id="services" style="background: var(--bg-secondary);">
       <div class="container">
         <div class="section-header reveal-on-scroll">
           <span class="section-tag">Core Capabilities</span>
-          <h2>End-to-End Technology & Intelligence Engineering</h2>
-          <p>From fine-tuning autonomous LLM agents and military-grade cybersecurity to Flutter/React smart apps and doctoral research consultation.</p>
+          <h2>Everything your next chapter needs.</h2>
+          <p>Build, automate, protect, and explore. Find the right expertise to move your project forward.</p>
         </div>
 
         <div class="services-grid">
@@ -597,7 +517,7 @@
       <div class="container">
         <div class="section-header reveal-on-scroll">
           <span class="section-tag">Get In Touch</span>
-          <h2>Accelerate Your Project, Security or Research</h2>
+          <h2>Let’s turn your idea into something real.</h2>
           <p>Schedule a 30-minute consultation with our Principal Architects & Doctoral Advisors.</p>
         </div>
 
@@ -673,6 +593,25 @@
             </div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- 6. Newsletter & Tech Insights Subscription (Firebase Backend Connected) -->
+    <section class="section-padding" style="background: var(--bg-secondary); border-top: 1px solid var(--card-border-hover);">
+      <div class="container" style="max-width: 800px; text-align: center;">
+        <span class="section-tag">Stay Ahead in Tech & AI</span>
+        <h3 style="font-size: 1.8rem; margin: 0.5rem 0 1rem 0;">Subscribe to Wah IT Intelligence Briefings</h3>
+        <p style="color: var(--text-muted); margin-bottom: 2rem; font-size: 0.95rem;">
+          Get exclusive bi-weekly insights on Autonomous AI Architectures, Zero-Trust Cybersecurity, Flutter/React AI components, and Doctoral Research trends.
+        </p>
+
+        <form id="newsletter-form" style="display: flex; gap: 0.75rem; max-width: 540px; margin: 0 auto; flex-wrap: wrap;">
+          <input type="email" id="newsletter-email" class="form-control" placeholder="enter.your.email@company.com" required style="flex: 1; min-width: 250px;">
+          <button type="submit" id="newsletter-btn" class="btn btn-primary" style="padding: 0.75rem 1.5rem;">
+            <span>Subscribe</span>
+            <span class="btn-icon">⚡</span>
+          </button>
+        </form>
       </div>
     </section>
 

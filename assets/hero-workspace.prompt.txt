@@ -1,0 +1,4 @@
+Asset: assets/hero-workspace.png
+Generated using the built-in image_gen tool.
+
+Create a photorealistic website hero background, wide landscape 16:9. Dark elegant software agency office at night, deep midnight purple palette. Open slim aluminum laptop on wooden desk at center-right, screen showing realistic tiny colorful code editor and dark analytics panels. Laptop in three-quarter view, screen faces viewer, entire laptop visible. Books to its left, blurred plant and tall windows behind. Subtle violet ambient light, cinematic realistic photography, subdued exposure. Left 40 percent mostly empty dark purple shadow for headline overlay. Rightmost 20 percent dark uncluttered for floating UI cards to be added in HTML. No headings, no typography overlays, no UI cards floating in scene, no logos. Reference mood: premium dark purple tech landing page.

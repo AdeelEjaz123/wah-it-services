@@ -6,6 +6,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 export class ScrollAnimationEngine {
   constructor() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     this.initLenis();
     this.initGSAPAnimations();
     this.initStatsCounters();
@@ -21,16 +22,8 @@ export class ScrollAnimationEngine {
       smoothTouch: false
     });
 
-    const navbar = document.getElementById('navbar');
-    this.lenis.on('scroll', (e) => {
+    this.lenis.on('scroll', () => {
       ScrollTrigger.update();
-      if (navbar) {
-        if (e.scroll > 360) {
-          navbar.classList.add('scrolled');
-        } else {
-          navbar.classList.remove('scrolled');
-        }
-      }
     });
 
     const raf = (time) => {
@@ -50,20 +43,20 @@ export class ScrollAnimationEngine {
       gsap.fromTo(
         el,
         {
-          y: 45,
+          y: 20,
           opacity: 0,
-          scale: 0.96
+          scale: 1
         },
         {
           y: 0,
           opacity: 1,
           scale: 1,
-          duration: 1,
+          duration: 0.65,
           ease: 'power3.out',
           scrollTrigger: {
             trigger: el,
             start: 'top 88%',
-            toggleActions: 'play none none reverse'
+            once: true
           }
         }
       );
@@ -89,22 +82,22 @@ export class ScrollAnimationEngine {
       );
     });
 
-    // Timeline steps animation
-    gsap.utils.toArray('.timeline-item').forEach((item, index) => {
-      gsap.fromTo(
-        item,
-        { opacity: 0, x: index % 2 === 0 ? -40 : 40 },
-        {
-          opacity: 1,
-          x: 0,
-          duration: 0.9,
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: item,
-            start: 'top 85%'
-          }
+    // Draw only the three connections, in order, from dot to dot.
+    gsap.utils.toArray('.timeline-container').forEach((container) => {
+      const items = [...container.querySelectorAll('.timeline-item')];
+      const connections = items.slice(0, -1);
+      gsap.set(connections, { '--connector-progress': 0 });
+      gsap.to(connections, {
+        '--connector-progress': 1,
+        duration: 0.65,
+        stagger: 0.65,
+        ease: 'power1.inOut',
+        scrollTrigger: {
+          trigger: container,
+          start: 'top 75%',
+          once: true
         }
-      );
+      });
     });
   }
 

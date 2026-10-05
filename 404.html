@@ -13,13 +13,14 @@
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,600;1,700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="./css/variables.css">
   <link rel="stylesheet" href="./css/base.css">
   <link rel="stylesheet" href="./css/glass-components.css">
   <link rel="stylesheet" href="./css/animations.css">
   <link rel="stylesheet" href="./css/sections.css">
+  <link rel="stylesheet" href="./css/brand-theme.css">
 
   <style>
     .not-found-wrapper {
@@ -71,9 +72,6 @@
       </a>
 
       <div class="nav-actions">
-        <button class="theme-toggle-btn" id="theme-toggle" title="Toggle Light/Dark Theme" aria-label="Toggle Light/Dark Theme">
-          <span id="theme-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle></svg></span>
-        </button>
         <a href="index.html" class="btn btn-primary">
           <span>Back to Home</span>
           <span class="btn-icon">→</span>
@@ -112,11 +110,6 @@
 
   <script type="module">
     import './js/theme.js';
-    import { FloatingTechCubes3D } from './js/three/tech-cubes.js';
-
-    document.addEventListener('DOMContentLoaded', () => {
-      new FloatingTechCubes3D('bg-3d-canvas');
-    });
   </script>
 </body>
 </html>
