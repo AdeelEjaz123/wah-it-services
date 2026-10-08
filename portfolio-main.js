@@ -14,17 +14,17 @@ import './js/portfolio.js';
 const developers = [
   {
     name: 'Adeel Ejaz',
-    role: 'AI Engineer & Full-Stack Developer',
+    role: 'Web & App Developer',
     score: 99,
     shipped: '3 years',
     color: 'pink',
-    bio: 'Adeel Ejaz is an AI Engineer and Full-Stack Developer with three years of experience. His specialty combines AI engineering with full-stack development to build intelligent applications and complete web solutions.',
-    focus: ['AI engineering', 'Full-stack development', 'Intelligent applications', 'Web solutions'],
+    bio: 'Adeel Ejaz is a Web & App Developer with three years of experience. He specializes in web and app development, building websites and applications.',
+    focus: ['Web development', 'App development'],
     experience: '3 years'
   },
   {
     name: 'Muhammad Usman Younas',
-    role: 'Beginner',
+    role: 'AI Engineer & Full-Stack Developer',
     score: 98,
     shipped: '3 years',
     color: 'cyan',
@@ -34,7 +34,7 @@ const developers = [
   },
   {
     name: 'Muhammad Ramzan',
-    role: 'Beginner',
+    role: 'AI Engineer & Full-Stack Developer',
     score: 95,
     shipped: '3 years',
     color: 'violet',
@@ -44,7 +44,7 @@ const developers = [
   },
   {
     name: 'Hasnain Fiaz',
-    role: 'Beginner',
+    role: 'Web & App Developer',
     score: 93,
     shipped: '3 years',
     color: 'blue',

@@ -3,6 +3,8 @@
    Category filtering, project search, & overlay detailed modal
    ========================================== */
 
+const veloxImage = new URL('../assets/velox-commerce.png', import.meta.url).href;
+
 const portfolioProjects = [
   {
     id: 'ai-health',
@@ -57,7 +59,7 @@ const portfolioProjects = [
     title: 'Velox Commerce - Personalized AI Shopping',
     category: 'ai-eng',
     tag: 'Recommendation Systems',
-    img: 'https://images.unsplash.com/photo-1556742049-0a6756574f9a?q=80&w=800&auto=format&fit=crop',
+    img: veloxImage,
     desc: 'Hyper-personalized recommendation engine for an e-commerce giant with 5M+ monthly active users.',
     stack: ['Python', 'TensorFlow', 'GraphQL', 'AWS SageMaker', 'Next.js'],
     challenge: 'Cold-start recommendation accuracy for brand new store inventory.',
