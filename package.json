@@ -20,6 +20,21 @@
     "gsap": "^3.12.5",
     "three": "^0.162.0"
   },
+  "overrides": {
+    "@grpc/grpc-js": "^1.14.5",
+    "@google-cloud/pubsub": {
+      "@opentelemetry/core": "^2.8.0"
+    },
+    "get-uri": {
+      "basic-ftp": "^6.2.1"
+    },
+    "gaxios": {
+      "uuid": "^11.1.1"
+    },
+    "firebase-tools": {
+      "chokidar": "^4.0.3"
+    }
+  },
   "devDependencies": {
     "@firebase/rules-unit-testing": "^5.0.2",
     "@playwright/test": "^1.63.0",

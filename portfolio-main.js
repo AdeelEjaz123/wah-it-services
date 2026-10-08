@@ -15,7 +15,6 @@ const developers = [
   {
     name: 'Adeel Ejaz',
     role: 'Web & App Developer',
-    score: 99,
     shipped: '3 years',
     color: 'pink',
     bio: 'Adeel Ejaz is a Web & App Developer with three years of experience. He specializes in web and app development, building websites and applications.',
@@ -25,7 +24,6 @@ const developers = [
   {
     name: 'Muhammad Usman Younas',
     role: 'AI Engineer & Full-Stack Developer',
-    score: 98,
     shipped: '3 years',
     color: 'cyan',
     bio: 'Muhammad Usman Younas is an AI Engineer and Full-Stack Developer with three years of professional experience at ZAMH Technologies. He works across intelligent automation, autonomous AI agents, RAG-based systems, API services, and modern full-stack web applications. His approach combines practical architecture, thorough testing, collaborative delivery, and a consistent focus on reliable production results.',
@@ -35,7 +33,6 @@ const developers = [
   {
     name: 'Muhammad Ramzan',
     role: 'AI Engineer & Full-Stack Developer',
-    score: 95,
     shipped: '3 years',
     color: 'violet',
     bio: 'Muhammad Ramzan is an AI Engineer and Full-Stack Developer with three years of professional experience at ZAMH Technologies. He contributes to the development of AI-powered products, conversational interfaces, data-driven workflows, and responsive web platforms. He brings careful engineering judgment to implementation, integration, testing, and the dependable delivery of maintainable software.',
@@ -45,7 +42,6 @@ const developers = [
   {
     name: 'Hasnain Fiaz',
     role: 'Web & App Developer',
-    score: 93,
     shipped: '3 years',
     color: 'blue',
     bio: 'Hasnain Fiaz is a Mobile and Web Application Developer with three years of professional experience at ZAMH Technologies. He builds reliable Flutter and React applications, responsive web experiences, and user-focused product interfaces. His work covers application architecture, API integration, testing, performance, and delivery, with a strong commitment to quality and dependable teamwork.',
@@ -71,8 +67,6 @@ function renderDeveloperLeague() {
         <span class="developer-place">${place === 1 ? 'Current leader' : `Ranked #${place}`}</span>
         <h3>${developer.name}</h3>
         <p>${developer.role}</p>
-        <strong>${developer.score}</strong>
-        <span class="developer-points">impact points</span>
       </article>
     `;
   }).join('');
@@ -85,7 +79,6 @@ function renderDeveloperLeague() {
         <div><strong>${developer.name}</strong><span>${developer.shipped}</span></div>
       </div>
       <span class="developer-role">${developer.role}</span>
-      <div class="developer-score"><span>${developer.score}</span><i><b style="width: ${developer.score}%"></b></i></div>
     </div>
   `).join('');
 
@@ -106,7 +99,6 @@ function renderDeveloperLeague() {
       </div>
       <p class="developer-profile-bio">${developer.bio}</p>
       <div class="developer-profile-stats">
-        <div><strong>${developer.score}</strong><span>Impact score</span></div>
         <div><strong>${developer.shipped}</strong><span>Tenure</span></div>
         <div><strong>${developer.experience}</strong><span>Experience</span></div>
       </div>

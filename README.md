@@ -50,8 +50,17 @@ See [FIREBASE_DOCUMENTATION.md](FIREBASE_DOCUMENTATION.md) for production authen
 
 ## Checks
 
+- `npm audit` — checks all production and development dependencies for known vulnerabilities; also runs in CI.
 - `npm run build` — production build.
 - `npm run test:backend` — requires the local backend; checks database validation and authorization.
 - `npm run test:browser` — requires backend, local frontend, installed Chrome; checks submission success/failure and pages.
 
 Local tooling and credentials in `.tools/`, `.env` files, logs and build output are ignored by Git.
+
+## Dependency security maintenance
+
+Commit both `package.json` and `package-lock.json`, and use `npm ci` when deploying. The October 2026 security update upgrades the MCP SDK and source-map-js and applies scoped overrides for gRPC, OpenTelemetry Core, basic-ftp, and uuid where upstream dependencies still select vulnerable versions. See the [OpenTelemetry advisory](https://github.com/open-telemetry/opentelemetry-js/security/advisories/GHSA-8988-4f7v-96qf) for its required major-version fix.
+
+Firebase CLI uses Chokidar 4 through an override to remove the vulnerable braces dependency. The configured Auth/Firestore emulators and rules tests were verified. Chokidar 4 does not support glob patterns; review watcher configuration before adding Functions emulation. Recheck these overrides when upgrading Firebase and remove them when upstream packages require patched versions themselves.
+
+After deploying the updated commit to Hostinger, rerun its vulnerability scan. A clean npm audit covers known dependency advisories, not every possible application or hosting vulnerability.
