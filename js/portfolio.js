@@ -7,6 +7,30 @@ const veloxImage = new URL('../assets/velox-commerce.png', import.meta.url).href
 
 const portfolioProjects = [
   {
+    id: 'enterprise-cctv-hq',
+    title: 'Corporate HQ — 65-Camera 8K IP CCTV & Command Center',
+    category: 'infrastructure',
+    tag: 'CCTV & Physical Security',
+    img: 'https://images.unsplash.com/photo-1557597774-9d273605dfa9?q=80&w=800&auto=format&fit=crop',
+    desc: 'Turnkey deployment of 64 Hikvision 4MP Dual-Light IP cameras, TandemVu 25X ColorVu PTZ speed dome, 8K NVRs, and 60TB surveillance storage.',
+    stack: ['Hikvision 8K NVR', '4MP Dual-Light IP', 'TandemVu 25X PTZ', 'PoE+ Switching', '4K Command Wall'],
+    challenge: 'Zero-blind-spot multi-floor coverage with high-retention 8K recording and isolated PoE power management.',
+    solution: 'Deployed 48 Dome & 16 Bullet 4MP Dual-Light cameras with dedicated Hikvision 16/24-Port Smart PoE switches, 64-Ch & 32-Ch 8K NVRs, and 60TB WD/Seagate surveillance arrays.',
+    results: '100% perimeter and interior visibility with 30+ days continuous 8K retention and live 55" 4K monitoring.'
+  },
+  {
+    id: 'wifi7-fiber-backbone',
+    title: 'Enterprise WiFi 7, Fortigate NGFW & Fiber Backbone',
+    category: 'infrastructure',
+    tag: 'WiFi 7 & Networking',
+    img: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=800&auto=format&fit=crop',
+    desc: 'High-density Ruijie WiFi 7 deployment, 10G Layer 2+ switching, Fortigate Next-Gen Firewall, and 3M Corning structured cabling in Toten 42U racks.',
+    stack: ['Ruijie WiFi 7', 'Fortigate 90G', '3M Corning Fiber', '10G SFP+ Uplinks', 'Toten 42U Racks'],
+    challenge: 'Supporting 400+ concurrent corporate users with seamless roaming, VLAN isolation for CCTV/Guest/Corp traffic, and 10G fiber uplinks.',
+    solution: 'Installed 23 Ruijie WiFi 7 APs, cloud-managed router, 48-port 10G-uplink switches, Fortigate 90G firewall, 3M Corning patch panels/ODF fiber trunks, and 6 Toten data racks.',
+    results: 'Sub-2ms internal switching latency, 99.99% WiFi 7 uptime, and zero-trust segmented network security.'
+  },
+  {
     id: 'ai-health',
     title: 'MedVision AI - Diagnostic Imaging Assistant',
     category: 'ai-eng',
