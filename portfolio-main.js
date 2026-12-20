@@ -44,8 +44,8 @@ const developers = [
     role: 'Web, App & Wireless Network Developer',
     shipped: '3 years',
     color: 'blue',
-    bio: 'Hasnain Fiaz is a Mobile and Web Application Developer with three years of professional experience at ZAMH Technologies. He builds reliable Flutter and React applications, responsive web experiences, and also supports WiFi 7 deployment, switching, and rack commissioning.',
-    focus: ['Flutter & React apps', 'Responsive web UI', 'WiFi 7 & switching', 'API integration'],
+    bio: 'Hasnain Fiaz is a Mobile and Web Application Developer with three years of professional experience at ZAMH Technologies. He builds reliable Flutter and React applications, responsive web experiences, and also supports office WiFi setup, switching, and rack cabling.',
+    focus: ['Flutter & React apps', 'Responsive web UI', 'WiFi & switching', 'API integration'],
     experience: '3 years'
   }
 ];

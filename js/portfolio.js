@@ -4,67 +4,46 @@
    ========================================== */
 
 const veloxImage = new URL('../assets/velox-commerce.png', import.meta.url).href;
+const siteCctvOffice = new URL('../assets/site-cctv-office.jpg', import.meta.url).href;
+const siteCctvWarehouse = new URL('../assets/site-cctv-warehouse.jpg', import.meta.url).href;
+const siteNetworkRack = new URL('../assets/site-network-rack.jpg', import.meta.url).href;
 
 const portfolioProjects = [
   {
-    id: 'enterprise-cctv-hq',
-    title: 'Corporate HQ — 65-Camera 8K IP CCTV & Command Center',
+    id: 'office-cctv-nvr',
+    title: 'Office Corridor & Reception — IP CCTV & NVR Setup',
     category: 'infrastructure',
-    tag: 'CCTV & Physical Security',
-    img: 'https://images.unsplash.com/photo-1557597774-9d273605dfa9?q=80&w=800&auto=format&fit=crop',
-    desc: 'Turnkey deployment of 64 Hikvision 4MP Dual-Light IP cameras, TandemVu 25X ColorVu PTZ speed dome, 8K NVRs, and 60TB surveillance storage.',
-    stack: ['Hikvision 8K NVR', '4MP Dual-Light IP', 'TandemVu 25X PTZ', 'PoE+ Switching', '4K Command Wall'],
-    challenge: 'Zero-blind-spot multi-floor coverage with high-retention 8K recording and isolated PoE power management.',
-    solution: 'Deployed 48 Dome & 16 Bullet 4MP Dual-Light cameras with dedicated Hikvision 16/24-Port Smart PoE switches, 64-Ch & 32-Ch 8K NVRs, and 60TB WD/Seagate surveillance arrays.',
-    results: '100% perimeter and interior visibility with 30+ days continuous 8K retention and live 55" 4K monitoring.'
+    tag: 'CCTV Installation',
+    img: siteCctvOffice,
+    desc: 'Installed indoor Hikvision 4MP dome IP cameras along office corridors and reception areas with neat PVC conduit trunking and centralized NVR recording.',
+    stack: ['Hikvision 4MP Dome', '16-Port PoE Switch', '32-Ch NVR', 'PVC Conduit', 'Mobile View'],
+    whatWeDid: 'Surveyed camera angles across hallways and entry points, pulled Cat6 cables inside white PVC trunking above the drop ceiling, mounted each dome camera, crimped and labeled every cable run, and configured the NVR and mobile viewing app.',
+    whatWeMade: 'A clean, working IP CCTV system with continuous recording, motion-triggered playback, isolated PoE power, and live viewing on the front-desk monitor and owner’s phone.',
+    results: 'Clear indoor coverage of corridors, entry doors, and reception with reliable 24/7 local recording.'
   },
   {
-    id: 'wifi7-fiber-backbone',
-    title: 'Enterprise WiFi 7, Fortigate NGFW & Fiber Backbone',
+    id: 'warehouse-perimeter-cctv',
+    title: 'Warehouse & Loading Bay — Outdoor Bullet CCTV Setup',
     category: 'infrastructure',
-    tag: 'WiFi 7 & Networking',
-    img: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=800&auto=format&fit=crop',
-    desc: 'High-density Ruijie WiFi 7 deployment, 10G Layer 2+ switching, Fortigate Next-Gen Firewall, and 3M Corning structured cabling in Toten 42U racks.',
-    stack: ['Ruijie WiFi 7', 'Fortigate 90G', '3M Corning Fiber', '10G SFP+ Uplinks', 'Toten 42U Racks'],
-    challenge: 'Supporting 400+ concurrent corporate users with seamless roaming, VLAN isolation for CCTV/Guest/Corp traffic, and 10G fiber uplinks.',
-    solution: 'Installed 23 Ruijie WiFi 7 APs, cloud-managed router, 48-port 10G-uplink switches, Fortigate 90G firewall, 3M Corning patch panels/ODF fiber trunks, and 6 Toten data racks.',
-    results: 'Sub-2ms internal switching latency, 99.99% WiFi 7 uptime, and zero-trust segmented network security.'
+    tag: 'Outdoor CCTV',
+    img: siteCctvWarehouse,
+    desc: 'Mounted weatherproof outdoor bullet cameras on exterior concrete walls with PVC waterproof junction boxes to cover gates and loading bays.',
+    stack: ['4MP Bullet IP', 'PVC Junction Boxes', 'Outdoor Conduit', 'PoE Switch', 'NVR Storage'],
+    whatWeDid: 'Drilled and anchored wall brackets on the exterior corner walls, concealed every RJ45 connector inside sealed grey PVC junction boxes, strapped protective conduit down the wall, and aimed each camera toward the gate and loading bay.',
+    whatWeMade: 'A weatherproof outdoor surveillance setup built to handle dust, heat, and rain, feeding directly into the indoor NVR with night-vision coverage at both gates and loading docks.',
+    results: '24/7 outdoor monitoring of vehicle entry, loading bays, and perimeter walls with protected cabling.'
   },
   {
-    id: 'warehouse-anpr-cctv',
-    title: 'Multi-Bay Logistics Hub — ANPR & Perimeter CCTV',
+    id: 'office-network-rack',
+    title: 'Small Office Network Rack, Patch Panel & Cabling',
     category: 'infrastructure',
-    tag: 'CCTV & Perimeter Security',
-    img: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?q=80&w=800&auto=format&fit=crop',
-    desc: 'End-to-end perimeter surveillance with Hikvision ColorVu bullet cameras, loading-bay dome coverage, and centralized 32-Ch NVR monitoring.',
-    stack: ['Hikvision ColorVu', '32-Ch 8K NVR', '16-Port PoE+', 'Cat6A Shielded', '4K Control Desk'],
-    challenge: 'Low-light blind spots at loading docks and outdoor gate entryways causing missed vehicle plate captures.',
-    solution: 'Installed 28 weatherproof IP67 4MP Dual-Light bullet & dome cameras with concealed PVC junction boxes, fiber-linked PoE switches, and dual-bay NVR storage.',
-    results: 'Clear 24/7 color night capture at all 6 loading bays and 100% gate entry auditability.'
-  },
-  {
-    id: 'campus-wifi7-switching',
-    title: 'Multi-Floor Office Campus — WiFi 7 & Structured Cabling',
-    category: 'infrastructure',
-    tag: 'WiFi 7 & Structured Cabling',
-    img: 'https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=800&auto=format&fit=crop',
-    desc: 'Full structured cabling and high-density wireless rollout across 4 office floors with 180+ Ethernet I/O points and cloud-managed PoE switching.',
-    stack: ['Ruijie WiFi 7', '3M Corning I/O', '24-Port PoE+ Switch', '48-Port Patch Panel', 'Toten 27U Rack'],
-    challenge: 'Dead zones in conference rooms and messy legacy cabling causing frequent packet drops during video calls.',
-    solution: 'Terminated 180+ 3M Corning Cat6A faceplates and patch panels into wall-mounted Toten 27U racks, paired with 14 ceiling-mounted WiFi 7 APs.',
-    results: 'Eliminated wireless dead zones across all 4 floors and reduced network troubleshooting tickets by 85%.'
-  },
-  {
-    id: 'branch-fortigate-sdwan',
-    title: 'Regional Branch Network — Fortigate Firewall & Rack Consolidation',
-    category: 'infrastructure',
-    tag: 'Network Security & Racks',
-    img: 'https://images.unsplash.com/photo-1544197150-b99a580bb7a8?q=80&w=800&auto=format&fit=crop',
-    desc: 'Server room consolidation and perimeter security upgrade featuring Fortigate NGFW, 10G SFP+ fiber uplinks, and redundant PDU power distribution.',
-    stack: ['Fortigate NGFW', '10G SFP+ Fiber', 'Toten 42U Rack', '8-Port PDU', 'VLAN Segmentation'],
-    challenge: 'Unorganized network closets with single-point-of-failure switches and no hardware firewall between guest WiFi and ERP servers.',
-    solution: 'Consolidated core switches into a cooled Toten 42U rack with 8-port PDUs, deployed Fortigate NGFW with strict VLANs, and linked floors via 12-core ODF fiber.',
-    results: 'Zero unauthorized lateral traffic, clean rack airflow, and uninterrupted 10G backbone throughput.'
+    tag: 'Networking & Racks',
+    img: siteNetworkRack,
+    desc: 'Organized wall-mounted network cabinet with a 24-port patch panel, PoE switch, labeled Cat6 bundles, power strip, and NVR shelf.',
+    stack: ['Wall-Mount Rack', '24-Port Patch Panel', 'PoE Switch', 'Cat6 Cabling', 'NVR Shelf'],
+    whatWeDid: 'Mounted the metal wall cabinet in the office utility closet, terminated office Ethernet lines onto the 24-port patch panel, connected short patch cords to the PoE switch, bundled cables with velcro ties, and placed the NVR and power strip neatly inside.',
+    whatWeMade: 'A tidy, labeled, easy-to-maintain central network and CCTV rack where office internet ports, camera feeds, and power are all organized inside one locked cabinet.',
+    results: 'Neat cable management, faster troubleshooting, and a clean dedicated home for the office switch and NVR.'
   },
   {
     id: 'ai-health',
@@ -241,12 +220,12 @@ document.addEventListener('DOMContentLoaded', () => {
       
       <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2rem;">
         <div class="glass-card" style="padding: 1.25rem;">
-          <h4 style="color: var(--primary-accent); margin-bottom: 0.5rem;">The Challenge</h4>
-          <p style="font-size: 0.95rem;">${project.challenge}</p>
+          <h4 style="color: var(--primary-accent); margin-bottom: 0.5rem;">What We Did</h4>
+          <p style="font-size: 0.95rem;">${project.whatWeDid || project.solution}</p>
         </div>
         <div class="glass-card" style="padding: 1.25rem;">
-          <h4 style="color: var(--secondary-accent); margin-bottom: 0.5rem;">Our Solution</h4>
-          <p style="font-size: 0.95rem;">${project.solution}</p>
+          <h4 style="color: var(--secondary-accent); margin-bottom: 0.5rem;">What We Built</h4>
+          <p style="font-size: 0.95rem;">${project.whatWeMade || project.desc}</p>
         </div>
       </div>
 
