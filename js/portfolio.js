@@ -31,6 +31,42 @@ const portfolioProjects = [
     results: 'Sub-2ms internal switching latency, 99.99% WiFi 7 uptime, and zero-trust segmented network security.'
   },
   {
+    id: 'warehouse-anpr-cctv',
+    title: 'Multi-Bay Logistics Hub — ANPR & Perimeter CCTV',
+    category: 'infrastructure',
+    tag: 'CCTV & Perimeter Security',
+    img: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?q=80&w=800&auto=format&fit=crop',
+    desc: 'End-to-end perimeter surveillance with Hikvision ColorVu bullet cameras, loading-bay dome coverage, and centralized 32-Ch NVR monitoring.',
+    stack: ['Hikvision ColorVu', '32-Ch 8K NVR', '16-Port PoE+', 'Cat6A Shielded', '4K Control Desk'],
+    challenge: 'Low-light blind spots at loading docks and outdoor gate entryways causing missed vehicle plate captures.',
+    solution: 'Installed 28 weatherproof IP67 4MP Dual-Light bullet & dome cameras with concealed PVC junction boxes, fiber-linked PoE switches, and dual-bay NVR storage.',
+    results: 'Clear 24/7 color night capture at all 6 loading bays and 100% gate entry auditability.'
+  },
+  {
+    id: 'campus-wifi7-switching',
+    title: 'Multi-Floor Office Campus — WiFi 7 & Structured Cabling',
+    category: 'infrastructure',
+    tag: 'WiFi 7 & Structured Cabling',
+    img: 'https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=800&auto=format&fit=crop',
+    desc: 'Full structured cabling and high-density wireless rollout across 4 office floors with 180+ Ethernet I/O points and cloud-managed PoE switching.',
+    stack: ['Ruijie WiFi 7', '3M Corning I/O', '24-Port PoE+ Switch', '48-Port Patch Panel', 'Toten 27U Rack'],
+    challenge: 'Dead zones in conference rooms and messy legacy cabling causing frequent packet drops during video calls.',
+    solution: 'Terminated 180+ 3M Corning Cat6A faceplates and patch panels into wall-mounted Toten 27U racks, paired with 14 ceiling-mounted WiFi 7 APs.',
+    results: 'Eliminated wireless dead zones across all 4 floors and reduced network troubleshooting tickets by 85%.'
+  },
+  {
+    id: 'branch-fortigate-sdwan',
+    title: 'Regional Branch Network — Fortigate Firewall & Rack Consolidation',
+    category: 'infrastructure',
+    tag: 'Network Security & Racks',
+    img: 'https://images.unsplash.com/photo-1544197150-b99a580bb7a8?q=80&w=800&auto=format&fit=crop',
+    desc: 'Server room consolidation and perimeter security upgrade featuring Fortigate NGFW, 10G SFP+ fiber uplinks, and redundant PDU power distribution.',
+    stack: ['Fortigate NGFW', '10G SFP+ Fiber', 'Toten 42U Rack', '8-Port PDU', 'VLAN Segmentation'],
+    challenge: 'Unorganized network closets with single-point-of-failure switches and no hardware firewall between guest WiFi and ERP servers.',
+    solution: 'Consolidated core switches into a cooled Toten 42U rack with 8-port PDUs, deployed Fortigate NGFW with strict VLANs, and linked floors via 12-core ODF fiber.',
+    results: 'Zero unauthorized lateral traffic, clean rack airflow, and uninterrupted 10G backbone throughput.'
+  },
+  {
     id: 'ai-health',
     title: 'MedVision AI - Diagnostic Imaging Assistant',
     category: 'ai-eng',
