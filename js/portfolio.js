@@ -5,8 +5,11 @@
 
 const veloxImage = new URL('../assets/velox-commerce.png', import.meta.url).href;
 const siteCctvOffice = new URL('../assets/site-cctv-office.jpg', import.meta.url).href;
+const siteCctvMonitor = new URL('../assets/site-cctv-monitor.jpg', import.meta.url).href;
 const siteCctvWarehouse = new URL('../assets/site-cctv-warehouse.jpg', import.meta.url).href;
+const siteCctvConduit = new URL('../assets/site-cctv-conduit.jpg', import.meta.url).href;
 const siteNetworkRack = new URL('../assets/site-network-rack.jpg', import.meta.url).href;
+const siteRackCabling = new URL('../assets/site-rack-cabling.jpg', import.meta.url).href;
 
 const portfolioProjects = [
   {
@@ -15,10 +18,10 @@ const portfolioProjects = [
     category: 'infrastructure',
     tag: 'CCTV Installation',
     img: siteCctvOffice,
+    images: [siteCctvOffice, siteCctvMonitor],
     desc: 'Installed indoor Hikvision 4MP dome IP cameras along office corridors and reception areas with neat PVC conduit trunking and centralized NVR recording.',
     stack: ['Hikvision 4MP Dome', '16-Port PoE Switch', '32-Ch NVR', 'PVC Conduit', 'Mobile View'],
-    whatWeDid: 'Surveyed camera angles across hallways and entry points, pulled Cat6 cables inside white PVC trunking above the drop ceiling, mounted each dome camera, crimped and labeled every cable run, and configured the NVR and mobile viewing app.',
-    whatWeMade: 'A clean, working IP CCTV system with continuous recording, motion-triggered playback, isolated PoE power, and live viewing on the front-desk monitor and owner’s phone.',
+    summary: 'Surveyed camera angles across hallways and entry points, pulled Cat6 cables inside white PVC trunking above the drop ceiling, mounted each dome camera, crimped and labeled every cable run, and configured the NVR with live viewing on the front-desk monitor and owner’s phone.',
     results: 'Clear indoor coverage of corridors, entry doors, and reception with reliable 24/7 local recording.'
   },
   {
@@ -27,10 +30,10 @@ const portfolioProjects = [
     category: 'infrastructure',
     tag: 'Outdoor CCTV',
     img: siteCctvWarehouse,
+    images: [siteCctvWarehouse, siteCctvConduit],
     desc: 'Mounted weatherproof outdoor bullet cameras on exterior concrete walls with PVC waterproof junction boxes to cover gates and loading bays.',
     stack: ['4MP Bullet IP', 'PVC Junction Boxes', 'Outdoor Conduit', 'PoE Switch', 'NVR Storage'],
-    whatWeDid: 'Drilled and anchored wall brackets on the exterior corner walls, concealed every RJ45 connector inside sealed grey PVC junction boxes, strapped protective conduit down the wall, and aimed each camera toward the gate and loading bay.',
-    whatWeMade: 'A weatherproof outdoor surveillance setup built to handle dust, heat, and rain, feeding directly into the indoor NVR with night-vision coverage at both gates and loading docks.',
+    summary: 'Drilled and anchored wall brackets on the exterior corner walls, concealed every RJ45 connector inside sealed grey PVC junction boxes, strapped protective conduit down the wall, and connected each camera to the indoor NVR for 24/7 gate and loading-bay coverage.',
     results: '24/7 outdoor monitoring of vehicle entry, loading bays, and perimeter walls with protected cabling.'
   },
   {
@@ -39,10 +42,10 @@ const portfolioProjects = [
     category: 'infrastructure',
     tag: 'Networking & Racks',
     img: siteNetworkRack,
+    images: [siteNetworkRack, siteRackCabling],
     desc: 'Organized wall-mounted network cabinet with a 24-port patch panel, PoE switch, labeled Cat6 bundles, power strip, and NVR shelf.',
     stack: ['Wall-Mount Rack', '24-Port Patch Panel', 'PoE Switch', 'Cat6 Cabling', 'NVR Shelf'],
-    whatWeDid: 'Mounted the metal wall cabinet in the office utility closet, terminated office Ethernet lines onto the 24-port patch panel, connected short patch cords to the PoE switch, bundled cables with velcro ties, and placed the NVR and power strip neatly inside.',
-    whatWeMade: 'A tidy, labeled, easy-to-maintain central network and CCTV rack where office internet ports, camera feeds, and power are all organized inside one locked cabinet.',
+    summary: 'Mounted the metal wall cabinet in the office utility closet, terminated office Ethernet lines onto the 24-port patch panel, connected short labeled patch cords to the PoE switch, bundled cables with velcro ties, and placed the NVR and power strip neatly inside one locked rack.',
     results: 'Neat cable management, faster troubleshooting, and a clean dedicated home for the office switch and NVR.'
   },
   {
@@ -211,37 +214,35 @@ document.addEventListener('DOMContentLoaded', () => {
     const project = portfolioProjects.find(p => p.id === id);
     if (!project || !modalOverlay || !modalBody) return;
 
+    const galleryImages = project.images && project.images.length > 0 ? project.images : [project.img];
+    const galleryHtml = galleryImages.length > 1
+      ? `<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0.9rem; margin-bottom: 1.75rem;">
+          ${galleryImages.map((src, idx) => `<img src="${src}" alt="${project.title} - photo ${idx + 1}" style="width: 100%; height: 240px; object-fit: cover; border-radius: var(--radius-md);">`).join('')}
+        </div>`
+      : `<img src="${galleryImages[0]}" alt="${project.title}" style="width: 100%; height: 300px; object-fit: cover; border-radius: var(--radius-md); margin-bottom: 1.75rem;">`;
+
     modalBody.innerHTML = `
-      <div style="margin-bottom: 1.5rem;">
+      <div style="margin-bottom: 1.25rem;">
         <span class="pill-badge purple" style="margin-bottom: 0.5rem;">${project.tag}</span>
-        <h2 style="font-size: 2rem; margin-bottom: 0.75rem;">${project.title}</h2>
+        <h2 style="font-size: 2rem; margin-bottom: 0.5rem;">${project.title}</h2>
       </div>
-      <img src="${project.img}" alt="${project.title}" style="width: 100%; height: 300px; object-fit: cover; border-radius: var(--radius-md); margin-bottom: 2rem;">
+      ${galleryHtml}
       
-      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2rem;">
-        <div class="glass-card" style="padding: 1.25rem;">
-          <h4 style="color: var(--primary-accent); margin-bottom: 0.5rem;">What We Did</h4>
-          <p style="font-size: 0.95rem;">${project.whatWeDid || project.solution}</p>
-        </div>
-        <div class="glass-card" style="padding: 1.25rem;">
-          <h4 style="color: var(--secondary-accent); margin-bottom: 0.5rem;">What We Built</h4>
-          <p style="font-size: 0.95rem;">${project.whatWeMade || project.desc}</p>
-        </div>
+      <div class="glass-card" style="padding: 1.5rem; margin-bottom: 1.5rem;">
+        <h4 style="color: var(--primary-accent); margin-bottom: 0.5rem;">Project Overview</h4>
+        <p style="font-size: 0.98rem; line-height: 1.65;">${project.summary || project.solution || project.desc}</p>
       </div>
 
-      <div class="glass-panel" style="padding: 1.5rem; margin-bottom: 2rem; background: rgba(56, 189, 248, 0.05);">
-        <h4 style="color: var(--cyan-accent); margin-bottom: 0.5rem;">Key Results & ROI</h4>
-        <p style="font-size: 1.05rem; font-weight: 600; color: var(--text-primary);">${project.results}</p>
+      <div class="glass-panel" style="padding: 1.5rem; margin-bottom: 1.5rem; background: rgba(56, 189, 248, 0.05);">
+        <h4 style="color: var(--cyan-accent); margin-bottom: 0.5rem;">Outcome</h4>
+        <p style="font-size: 1.02rem; font-weight: 600; color: var(--text-primary);">${project.results}</p>
       </div>
 
-      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
-        <div>
-          <span style="font-size: 0.85rem; color: var(--text-muted); display: block; margin-bottom: 0.4rem;">Tech Stack:</span>
-          <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
-            ${project.stack.map(s => `<span class="pill-badge">${s}</span>`).join('')}
-          </div>
+      <div>
+        <span style="font-size: 0.85rem; color: var(--text-muted); display: block; margin-bottom: 0.4rem;">Equipment &amp; Stack:</span>
+        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+          ${project.stack.map(s => `<span class="pill-badge">${s}</span>`).join('')}
         </div>
-        <button class="btn btn-primary" id="modal-action-btn" onclick="alert('Demo environment initialization requested.')">Request Demo Environment</button>
       </div>
     `;
 
