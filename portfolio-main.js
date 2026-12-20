@@ -14,20 +14,20 @@ import './js/portfolio.js';
 const developers = [
   {
     name: 'Adeel Ejaz',
-    role: 'Web & App Developer',
+    role: 'Web & App Developer • Network & CCTV Specialist',
     shipped: '3 years',
     color: 'pink',
-    bio: 'Adeel Ejaz is a Web & App Developer with three years of experience. He specializes in web and app development, building websites and applications.',
-    focus: ['Web development', 'App development'],
+    bio: 'Adeel Ejaz is a Web & App Developer with three years of experience. He specializes in web and app development, building websites and applications, as well as enterprise CCTV installation, PoE switching, and structured network cabling.',
+    focus: ['Web development', 'App development', 'CCTV & NVR setup', 'Structured cabling'],
     experience: '3 years'
   },
   {
     name: 'Muhammad Usman Younas',
-    role: 'AI Engineer & Full-Stack Developer',
+    role: 'AI Engineer, Full-Stack & Network Security',
     shipped: '3 years',
     color: 'cyan',
-    bio: 'Muhammad Usman Younas is an AI Engineer and Full-Stack Developer with three years of professional experience at ZAMH Technologies. He works across intelligent automation, autonomous AI agents, RAG-based systems, API services, and modern full-stack web applications. His approach combines practical architecture, thorough testing, collaborative delivery, and a consistent focus on reliable production results.',
-    focus: ['Autonomous AI agents', 'RAG & LLM systems', 'Full-stack APIs', 'Testing & delivery'],
+    bio: 'Muhammad Usman Younas is an AI Engineer and Full-Stack Developer with three years of professional experience at ZAMH Technologies. He works across intelligent automation, autonomous AI agents, RAG-based systems, API services, modern full-stack web applications, and Fortigate firewall & VLAN network security.',
+    focus: ['Autonomous AI agents', 'RAG & LLM systems', 'Full-stack APIs', 'Fortigate & VLAN security'],
     experience: '3 years'
   },
   {
@@ -41,11 +41,11 @@ const developers = [
   },
   {
     name: 'Hasnain Fiaz',
-    role: 'Web & App Developer',
+    role: 'Web, App & Wireless Network Developer',
     shipped: '3 years',
     color: 'blue',
-    bio: 'Hasnain Fiaz is a Mobile and Web Application Developer with three years of professional experience at ZAMH Technologies. He builds reliable Flutter and React applications, responsive web experiences, and user-focused product interfaces. His work covers application architecture, API integration, testing, performance, and delivery, with a strong commitment to quality and dependable teamwork.',
-    focus: ['Flutter & React apps', 'Responsive web UI', 'API integration', 'Performance & testing'],
+    bio: 'Hasnain Fiaz is a Mobile and Web Application Developer with three years of professional experience at ZAMH Technologies. He builds reliable Flutter and React applications, responsive web experiences, and also supports WiFi 7 deployment, switching, and rack commissioning.',
+    focus: ['Flutter & React apps', 'Responsive web UI', 'WiFi 7 & switching', 'API integration'],
     experience: '3 years'
   }
 ];
@@ -55,26 +55,15 @@ const initials = (name) => name.split(' ').map((part) => part[0]).join('');
 function renderDeveloperLeague() {
   const podium = document.getElementById('developer-podium');
   const table = document.getElementById('developer-table');
-  if (!podium || !table) return;
+  if (!table) return;
 
-  const podiumOrder = [developers[1], developers[0], developers[2]];
-  podium.innerHTML = podiumOrder.map((developer, index) => {
-    const place = index === 1 ? 1 : index === 0 ? 2 : 3;
-    return `
-      <article class="developer-podium-card place-${place} accent-${developer.color}" data-developer-id="${developers.indexOf(developer)}" tabindex="0" role="button" aria-label="Open profile for ${developer.name}">
-        <div class="developer-medal">${place}</div>
-        <div class="developer-avatar">${initials(developer.name)}</div>
-        <span class="developer-place">${place === 1 ? 'Current leader' : `Ranked #${place}`}</span>
-        <h3>${developer.name}</h3>
-        <p>${developer.role}</p>
-      </article>
-    `;
-  }).join('');
+  if (podium) {
+    podium.style.display = 'none';
+  }
 
   table.innerHTML = developers.map((developer, index) => `
     <div class="developer-row" data-developer-id="${index}" tabindex="0" role="button" aria-label="Open profile for ${developer.name}">
       <div class="developer-identity">
-        <span class="developer-rank">${String(index + 1).padStart(2, '0')}</span>
         <div class="developer-avatar small accent-${developer.color}">${initials(developer.name)}</div>
         <div><strong>${developer.name}</strong><span>${developer.shipped}</span></div>
       </div>
